@@ -1,0 +1,92 @@
+# XcodeGen spec. Regenerate the Xcode project with:  xcodegen generate
+name: Ember
+options:
+  bundleIdPrefix: com.patrickyao
+  deploymentTarget:
+    watchOS: "11.0"
+  xcodeVersion: "16.2"
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_STYLE: Automatic
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+
+packages:
+  StreakKit:
+    path: StreakKit
+
+targets:
+  Ember:
+    type: application
+    platform: watchOS
+    sources:
+      - path: Ember
+      - path: Shared
+    dependencies:
+      - package: StreakKit
+      - target: EmberWidget
+    info:
+      path: Ember/Info.plist
+      properties:
+        CFBundleDisplayName: Ember
+        WKApplication: true
+        WKWatchOnly: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+    entitlements:
+      path: Ember/Ember.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.patrickyao.Ember
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.patrickyao.Ember
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        TARGETED_DEVICE_FAMILY: "4"
+
+  EmberWidget:
+    type: app-extension
+    platform: watchOS
+    sources:
+      - path: EmberWidget
+      - path: Shared
+    dependencies:
+      - package: StreakKit
+      - sdk: WidgetKit.framework
+      - sdk: SwiftUI.framework
+    info:
+      path: EmberWidget/Info.plist
+      properties:
+        CFBundleDisplayName: Ember
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: EmberWidget/EmberWidget.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.patrickyao.Ember
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.patrickyao.Ember.widget
+        TARGETED_DEVICE_FAMILY: "4"
+
+schemes:
+  Ember:
+    build:
+      targets:
+        Ember: all
+        EmberWidget: [build]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - package: StreakKit/StreakKitTests
+    archive:
+      config: Release
