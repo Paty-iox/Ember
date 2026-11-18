@@ -79,9 +79,8 @@ xcrun simctl launch booted com.patrickyao.Ember --seed-sample
 - Add/edit form with icon and colour pickers, reminder time picker, notification permission prompt.
 - Smart Stack widget reads the shared store and shows the live streak. To add it: swipe up on the
   watch face, touch and hold, tap +, choose Ember.
-- Not verified: tapping the widget's log button in the simulator opened the app instead of running
-  the intent in place. Apple documents Button intents as supported in all watchOS 11 widget families,
-  Still to be checked on the real watch.
+- The widget's log button runs in place on a real watch (checked 18 Nov 2026 on an Apple Watch SE,
+  watchOS 11.6.2). In the simulator the same tap opens the app instead, so test it on a device.
 
 ## Running on your own watch
 
