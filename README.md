@@ -81,11 +81,34 @@ xcrun simctl launch booted com.patrickyao.Ember --seed-sample
   watch face, touch and hold, tap +, choose Ember.
 - Not verified: tapping the widget's log button in the simulator opened the app instead of running
   the intent in place. Apple documents Button intents as supported in all watchOS 11 widget families,
-  so check this on a real watch before relying on it.
+  Still to be checked on the real watch.
 
-## Before shipping to a real watch
+## Running on your own watch
 
-- Set your team in Xcode's Signing settings (or `DEVELOPMENT_TEAM` in `project.yml`).
+First run on 18 Nov 2026 on an Apple Watch SE (2nd generation), watchOS 11.6.2, with a free
+Apple ID team. Once the one-time setup is done, this installs the current code:
+
+```bash
+scripts/install-on-watch.sh
+```
+
+One-time setup:
+
+1. Add your Apple ID in Xcode (Settings, Accounts) and pick your team once in the Ember target's
+   Signing & Capabilities tab. The team is then stored as `DEVELOPMENT_TEAM` in `project.yml`.
+2. Plug in the iPhone paired with the watch, unlock it and trust the Mac. Turn on Developer Mode
+   on the iPhone (Settings, Privacy & Security).
+3. Open Xcode's Devices and Simulators window, then unplug and replug the iPhone. The watch asks
+   to trust the Mac. Developer Mode only appears on the watch after the Mac has connected to it.
+
+Things that cost time, so you do not repeat them:
+
+- The Mac talks to the watch over Wi-Fi, never through the cable. They must be on the same network.
+- Apple Watch SE models only use 2.4 GHz Wi-Fi. A 5 GHz-only network name will not even be listed
+  on the watch. Join the router's 2.4 GHz network on the watch.
+- While the iPhone is nearby the watch uses Bluetooth and lets its Wi-Fi sleep, so installs time
+  out. Turn Bluetooth off in the iPhone's Settings app during an install, then turn it back on.
+- `xcodebuild` with the watch as destination waits for the device and often times out. Building
+  for `generic/platform=watchOS` and installing with `devicectl` (what the script does) is reliable.
+- With a free Apple ID the app stops opening after seven days. Run the script again to renew it.
 - Change the bundle identifiers in `project.yml` and the group id in `Shared/AppGroup.swift` together.
-- The App Group capability must be enabled for both targets on the developer portal.
-- A free Apple ID can run the app on your own watch; TestFlight and CloudKit sync need the paid program.
