@@ -67,6 +67,12 @@ struct HabitDetailView: View {
                         .foregroundStyle(.secondary)
                 }
 
+                if let freezeLine = freezeLine(stats, today: today) {
+                    Label(freezeLine, systemImage: "snowflake")
+                        .font(.caption2)
+                        .foregroundStyle(stats.freezesLeftThisWeek > 0 ? Color.cyan : Color.secondary)
+                }
+
                 VStack(spacing: 6) {
                     HStack {
                         Button {
@@ -91,7 +97,7 @@ struct HabitDetailView: View {
                     }
                     .padding(.horizontal, 4)
 
-                    MonthGridView(grid: grid, completed: completed, today: today, color: habit.color) { day in
+                    MonthGridView(grid: grid, completed: completed, frozen: stats.frozenDays, today: today, color: habit.color) { day in
                         handleTap(on: day, today: today)
                     }
                 }
@@ -100,7 +106,7 @@ struct HabitDetailView: View {
                     Text("Last 12 weeks")
                         .font(.caption2)
                         .foregroundStyle(.secondary)
-                    HeatmapView(grid: HeatmapGrid.weeks(12, endingOn: today, policy: policy), completed: completed, color: habit.color)
+                    HeatmapView(grid: HeatmapGrid.weeks(12, endingOn: today, policy: policy), completed: completed, frozen: stats.frozenDays, color: habit.color)
                 }
             }
             .padding(.horizontal, 2)
@@ -136,8 +142,20 @@ struct HabitDetailView: View {
 
     private func statusLine(_ stats: StreakStats) -> String {
         if stats.isDoneToday { return "Done today" }
+        if stats.isProtected { return "A freeze covers today if you miss it" }
         if stats.isAtRisk { return "Log today to keep the streak" }
         return "Tap to log today"
+    }
+
+    /// The day this week's freeze was spent, or a note that it is still available.
+    private func freezeLine(_ stats: StreakStats, today: DayKey) -> String? {
+        let weekStart = policy.weekStart(of: today)
+        if let used = stats.frozenDays.filter({ $0 >= weekStart }).max() {
+            let weekday = policy.date(for: used).formatted(.dateTime.weekday(.wide))
+            return "Freeze used on \(weekday)"
+        }
+        guard stats.freezesLeftThisWeek > 0 else { return nil }
+        return "Freeze ready this week"
     }
 
     private func handleTap(on day: DayKey, today: DayKey) {

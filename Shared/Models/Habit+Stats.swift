@@ -11,8 +11,11 @@ extension Habit {
         Set(liveCompletions.compactMap(\.day))
     }
 
+    /// Every habit gets one automatic freeze per calendar week.
+    static let freezePolicy = FreezePolicy.onePerWeek
+
     func stats(now: Date = .now, policy: StreakPolicy = .standard) -> StreakStats {
-        StreakCalculator.stats(completed: completedDays, now: now, policy: policy)
+        StreakCalculator.stats(completed: completedDays, now: now, policy: policy, freeze: Habit.freezePolicy)
     }
 
     func completion(on day: DayKey) -> HabitCompletion? {

@@ -54,6 +54,11 @@ public struct StreakPolicy: Sendable {
         return (weekday - calendar.firstWeekday + 7) % 7
     }
 
+    /// First day of the calendar week that contains `key`.
+    public func weekStart(of key: DayKey) -> DayKey {
+        self.key(key, byAdding: -weekdayOffset(of: key))
+    }
+
     private func makeKey(from date: Date) -> DayKey {
         let components = calendar.dateComponents([.year, .month, .day], from: date)
         return DayKey(year: components.year ?? 1970, month: components.month ?? 1, day: components.day ?? 1)

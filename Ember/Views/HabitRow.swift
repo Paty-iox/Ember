@@ -46,6 +46,10 @@ struct HabitRow: View {
                         if stats.isAtRisk {
                             Text("at risk")
                                 .foregroundStyle(.secondary)
+                        } else if stats.current > 0, stats.freezesLeftThisWeek > 0 {
+                            Image(systemName: "snowflake")
+                                .foregroundStyle(.cyan)
+                                .accessibilityLabel("Freeze available")
                         }
                     }
                     .font(.caption2)

@@ -66,8 +66,16 @@ xcrun simctl launch booted com.patrickyao.Ember --seed-sample
 
 - A day is a calendar day in the watch's current time zone. `StreakPolicy.dayStartHour` moves the
   boundary later (3 means a 2am log counts for the day before). The app uses midnight.
-- The current streak must include today, or yesterday while today is still open. The row shows
-  "at risk" in that state.
+- The current streak must include today, or yesterday while today is still open.
+- Each habit gets one streak freeze per calendar week. The first missed day of the week is frozen
+  automatically: the streak carries on, but the frozen day is not counted. A second miss in the same
+  week ends the streak. The week starts on the day set in the watch's region (Monday in Australia),
+  so a Sunday miss and a Monday miss can both be frozen.
+- Freezes are worked out from the logged days and never stored. Backfilling a frozen day hands the
+  freeze back. No freeze is spent while there is no streak to protect.
+- The row shows a snowflake while this week's freeze is unused, and "at risk" when today is not
+  logged and the freeze is gone. Frozen days show a snowflake in the month grid and a cyan outline
+  in the heatmap.
 - Yesterday can be backfilled from the calendar, behind a confirmation. Older days cannot.
 - Milestones: 3, 7, 14, 21, 30, 50, 75, 100, 150, 200, 250, 300, 365, 500, 730, 1000, then every year.
 
@@ -79,6 +87,9 @@ xcrun simctl launch booted com.patrickyao.Ember --seed-sample
 - Add/edit form with icon and colour pickers, reminder time picker, notification permission prompt.
 - Smart Stack widget reads the shared store and shows the live streak. To add it: swipe up on the
   watch face, touch and hold, tap +, choose Ember.
+- Streak freeze, checked 27 Nov 2026 with a copy of real watch data: row snowflake, "at risk" label,
+  detail status lines, snowflakes in the month grid, outlines in the heatmap, and the freeze coming
+  back after a backfill.
 - The widget's log button runs in place on a real watch (checked 18 Nov 2026 on an Apple Watch SE,
   watchOS 11.6.2). In the simulator the same tap opens the app instead, so test it on a device.
 

@@ -50,7 +50,7 @@ public struct HeatmapGrid: Equatable, Sendable {
 
     public static func weeks(_ count: Int, endingOn today: DayKey, policy: StreakPolicy = .standard) -> HeatmapGrid {
         guard count > 0 else { return HeatmapGrid(weeks: [], today: today) }
-        let thisWeekStart = policy.key(today, byAdding: -policy.weekdayOffset(of: today))
+        let thisWeekStart = policy.weekStart(of: today)
         let firstWeekStart = policy.key(thisWeekStart, byAdding: -7 * (count - 1))
         let weeks = (0..<count).map { week in
             (0..<7).map { day in policy.key(firstWeekStart, byAdding: week * 7 + day) }
