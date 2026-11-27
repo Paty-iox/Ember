@@ -36,5 +36,35 @@ enum SampleData {
             store.setDone(run, on: policy.key(today, byAdding: -offset), done: true)
         }
     }
+
+    /// One habit per flame stage, each a day short of its next milestone. Launch with `--seed-showcase`.
+    @MainActor
+    static func seedShowcase(context: ModelContext) {
+        let store = HabitStore(context: context)
+        guard ((try? store.activeHabits()) ?? []).isEmpty else { return }
+
+        let policy = StreakPolicy.standard
+        let today = policy.key(for: .now)
+
+        // (name, symbol, colour, days back from today that were logged)
+        let plan: [(String, String, String, [Int])] = [
+            ("New habit", "star.fill", "yellow", []),
+            ("Three days", "leaf.fill", "green", Array(1...2)),
+            ("One week", "figure.mind.and.body", "orange", Array(1...6)),
+            ("One month", "book.fill", "blue", Array(1...29)),
+            ("Hundred", "figure.run", "pink", Array(1...99)),
+            ("On ice", "bed.double.fill", "purple", Array(2...6))
+        ]
+        for (order, entry) in plan.enumerated() {
+            let habit = Habit(name: entry.0, symbolName: entry.1, colorName: entry.2, sortOrder: order)
+            context.insert(habit)
+            for offset in entry.3 {
+                let completion = HabitCompletion(day: policy.key(today, byAdding: -offset))
+                context.insert(completion)
+                completion.habit = habit
+            }
+        }
+        store.save()
+    }
 }
 #endif

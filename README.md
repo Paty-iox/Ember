@@ -62,6 +62,9 @@ xcrun simctl launch booted com.patrickyao.Ember --seed-sample
 
 "Meditate" sits at six days, so logging it reaches the one-week milestone and shows the celebration.
 
+`--seed-showcase` loads one habit per flame stage instead, each a day short of its next milestone,
+plus one whose streak is being held by a freeze. It is the quickest way to see every animation.
+
 ## Streak rules
 
 - A day is a calendar day in the watch's current time zone. `StreakPolicy.dayStartHour` moves the
@@ -78,6 +81,8 @@ xcrun simctl launch booted com.patrickyao.Ember --seed-sample
   in the heatmap.
 - Yesterday can be backfilled from the calendar, behind a confirmation. Older days cannot.
 - Milestones: 3, 7, 14, 21, 30, 50, 75, 100, 150, 200, 250, 300, 365, 500, 730, 1000, then every year.
+- The streak flame grows in stages that start on milestone days: 1, 3, 7, 30 and 100. It flickers from
+  one week, is grey at zero and icy blue while a freeze is holding the streak.
 
 ## Verified in the simulator (Apple Watch Series 10, watchOS 11.2)
 

@@ -21,6 +21,8 @@ struct RootView: View {
                 #if DEBUG
                 if CommandLine.arguments.contains("--seed-sample") {
                     SampleData.seedIfEmpty(context: context)
+                } else if CommandLine.arguments.contains("--seed-showcase") {
+                    SampleData.seedShowcase(context: context)
                 }
                 #endif
             }

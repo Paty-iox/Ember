@@ -31,22 +31,18 @@ struct HabitDetailView: View {
         let completed = habit.completedDays
         let last30 = StreakCalculator.completedCount(inLast: 30, completed: completed, today: today, policy: policy)
         let toNext = Milestones.next(after: stats.current) - stats.current
+        let heldByFreeze = !stats.isDoneToday && stats.frozenDays.contains(policy.key(today, byAdding: -1))
 
         return ScrollView {
             VStack(spacing: 14) {
                 Button(action: toggleToday) {
-                    ZStack {
-                        RingView(progress: stats.isDoneToday ? 1 : 0, color: habit.color, lineWidth: 9)
-                        Image(systemName: stats.isDoneToday ? "checkmark" : habit.symbolName)
-                            .font(.system(size: 28, weight: .bold))
-                            .foregroundStyle(habit.color)
-                            .contentTransition(.symbolEffect(.replace))
-                    }
-                    .frame(width: 92, height: 92)
-                    .overlay {
-                        ParticleBurstView(trigger: burst, color: habit.color, particleCount: 40, duration: 1.1)
-                            .frame(width: 190, height: 190)
-                    }
+                    LogRing(isDone: stats.isDoneToday, symbolName: habit.symbolName, color: habit.color,
+                            lineWidth: 9, symbolSize: 28, celebrate: burst)
+                        .frame(width: 92, height: 92)
+                        .overlay {
+                            ParticleBurstView(trigger: burst, color: habit.color, particleCount: 40, duration: 1.1, delay: 0.46)
+                                .frame(width: 190, height: 190)
+                        }
                 }
                 .buttonStyle(.plain)
 
@@ -56,9 +52,15 @@ struct HabitDetailView: View {
                     .multilineTextAlignment(.center)
 
                 HStack(spacing: 6) {
-                    StatTile(value: stats.current, label: "streak", symbol: "flame.fill", color: .orange)
-                    StatTile(value: stats.longest, label: "best", symbol: "trophy.fill", color: .yellow)
-                    StatTile(value: last30, label: "of 30", symbol: "calendar", color: habit.color)
+                    StatTile(value: stats.current, label: "streak") {
+                        StreakFlame(streak: stats.current, isFrozen: heldByFreeze, size: 13)
+                    }
+                    StatTile(value: stats.longest, label: "best") {
+                        Image(systemName: "trophy.fill").foregroundStyle(.yellow)
+                    }
+                    StatTile(value: last30, label: "of 30") {
+                        Image(systemName: "calendar").foregroundStyle(habit.color)
+                    }
                 }
 
                 if stats.current > 0 {
@@ -137,7 +139,6 @@ struct HabitDetailView: View {
                 backfillDay = nil
             }
         }
-        .sensoryFeedback(.success, trigger: burst)
     }
 
     private func statusLine(_ stats: StreakStats) -> String {
@@ -175,23 +176,25 @@ struct HabitDetailView: View {
         let result = HabitStore(context: context).toggle(habit)
         if result.didLog {
             burst += 1
+            Haptics.ringClosed()
             celebrations.celebrateIfMilestone(habit: habit, stats: result.stats)
+        } else {
+            Haptics.ringOpened()
         }
         Task { await ReminderScheduler.reschedule(habits: [habit]) }
     }
 }
 
-struct StatTile: View {
+struct StatTile<Icon: View>: View {
     let value: Int
     let label: String
-    let symbol: String
-    let color: Color
+    @ViewBuilder var icon: () -> Icon
 
     var body: some View {
         VStack(spacing: 1) {
-            Image(systemName: symbol)
+            icon()
                 .font(.caption2)
-                .foregroundStyle(color)
+                .frame(height: 16)
             Text("\(value)")
                 .font(.system(.title3, design: .rounded, weight: .bold))
                 .monospacedDigit()

@@ -6,6 +6,8 @@ struct ParticleBurstView: View {
     var color: Color
     var particleCount: Int = 28
     var duration: Double = 0.9
+    /// Seconds to wait after the trigger, so the burst lands when the ring closes.
+    var delay: Double = 0
 
     @State private var startTime: Date?
 
@@ -34,6 +36,10 @@ struct ParticleBurstView: View {
         .allowsHitTesting(false)
         .task(id: trigger) {
             guard trigger > 0 else { return }
+            if delay > 0 {
+                try? await Task.sleep(for: .seconds(delay))
+                guard !Task.isCancelled else { return }
+            }
             startTime = .now
             try? await Task.sleep(for: .seconds(duration + 0.1))
             if !Task.isCancelled {

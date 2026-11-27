@@ -17,18 +17,22 @@
 		2B85D76051650EBE013C2EFB /* EmberWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = D2109F3871A5E1443355934F /* EmberWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		2C094BB81B80A5D5941BF515 /* Habit+Stats.swift in Sources */ = {isa = PBXBuildFile; fileRef = 652FC494735F2AEFDA96E52B /* Habit+Stats.swift */; };
 		2F2148F4171B5A159C3F9137 /* HabitColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA6A7AF941E98E215432822C /* HabitColor.swift */; };
+		2FF4D77B3216AB6BCDCC043A /* StreakFlame.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75F5515C0E1831E1B109D261 /* StreakFlame.swift */; };
 		340B988C5483DDFDAFF571E1 /* StreakKit in Frameworks */ = {isa = PBXBuildFile; productRef = F7CF2D3B22386D532D2D4B96 /* StreakKit */; };
 		38FCAB52D34D1DD4F4D549B6 /* MonthGridView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A37E506EF56AD972AA2AA8FE /* MonthGridView.swift */; };
 		3A8DC0088A593ADBB7DE3E5D /* EmberModelContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF1EF7C935E0840B98E5EC6F /* EmberModelContainer.swift */; };
 		45A2C8D1C232D0C6DC2C5384 /* HabitEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2066422DAC814F6609619285 /* HabitEntity.swift */; };
 		552884370C4846CF48A62E63 /* CelebrationCenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A17FA702432C83EAA9679690 /* CelebrationCenter.swift */; };
+		55294545B6DFD7EFFC1F0965 /* ConfettiView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BBFDE2ECD4E1671162E58BB /* ConfettiView.swift */; };
 		76BCB1BF0A9D5DD0423E6562 /* HabitRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96043753A57B7C9694C17D18 /* HabitRow.swift */; };
 		78B9CA4A2393CF8AB9B1E469 /* EmberApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC635EBE2AC3C4079688D51C /* EmberApp.swift */; };
 		7D78F2E708DC62068AC25272 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CCAECECB01C03E7C4363DCA5 /* Assets.xcassets */; };
 		7E7B0577EBDE5A751B88DF6A /* HabitStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 410CAFF62E08EF68BE8F43FD /* HabitStore.swift */; };
 		8292B566052A665D28034945 /* HabitFormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40AC9EE2703C6CFF2FF229C0 /* HabitFormView.swift */; };
+		84374E5A4B4178E4204FC7A2 /* Haptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBB4BA06BFB9304B0EAEC2C7 /* Haptics.swift */; };
 		86FBD955B236336B9B5C21EF /* HeatmapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CE64626F8B7DE7BE3471D75 /* HeatmapView.swift */; };
 		94E38F0373E302D7F38E755C /* HabitDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B91A565C42BA903C52DEDBC /* HabitDetailView.swift */; };
+		99B3258B4BD336C0D5CF9AE6 /* LogRing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7121D081AE239D16387C0593 /* LogRing.swift */; };
 		9C227A4C18FB55A8EDAD4ACC /* Habit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13857AF7E4299E3FC89C5AAD /* Habit.swift */; };
 		AB8B9BF7459F077720C03BD6 /* SelectHabitIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05E90050E02331B06A6DF4DF /* SelectHabitIntent.swift */; };
 		B674E072C310960D0B9920CE /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3428064C546DD224C06853E0 /* WidgetKit.framework */; };
@@ -89,13 +93,16 @@
 		40AC9EE2703C6CFF2FF229C0 /* HabitFormView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitFormView.swift; sourceTree = "<group>"; };
 		410CAFF62E08EF68BE8F43FD /* HabitStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitStore.swift; sourceTree = "<group>"; };
 		4B5C33C4D8FEB45DA7F2EC85 /* CelebrationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CelebrationView.swift; sourceTree = "<group>"; };
+		4BBFDE2ECD4E1671162E58BB /* ConfettiView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfettiView.swift; sourceTree = "<group>"; };
 		5EB174FA591D71D25C0E7E80 /* EmberWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = EmberWidget.entitlements; sourceTree = "<group>"; };
 		652FC494735F2AEFDA96E52B /* Habit+Stats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Habit+Stats.swift"; sourceTree = "<group>"; };
 		687407B42DE45A4E074341AC /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 		6B91A565C42BA903C52DEDBC /* HabitDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitDetailView.swift; sourceTree = "<group>"; };
 		6D325F23242D65E7A23A1FED /* ParticleBurstView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParticleBurstView.swift; sourceTree = "<group>"; };
+		7121D081AE239D16387C0593 /* LogRing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogRing.swift; sourceTree = "<group>"; };
 		738C57AD4865B9D8A9B2012D /* Ember.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Ember.entitlements; sourceTree = "<group>"; };
 		75A5BFC33670FBE2929DCB7D /* EmberShortcuts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmberShortcuts.swift; sourceTree = "<group>"; };
+		75F5515C0E1831E1B109D261 /* StreakFlame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreakFlame.swift; sourceTree = "<group>"; };
 		8CE64626F8B7DE7BE3471D75 /* HeatmapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeatmapView.swift; sourceTree = "<group>"; };
 		96043753A57B7C9694C17D18 /* HabitRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitRow.swift; sourceTree = "<group>"; };
 		981EB83C849DEAD2075F8101 /* ReminderScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderScheduler.swift; sourceTree = "<group>"; };
@@ -105,6 +112,7 @@
 		A37E506EF56AD972AA2AA8FE /* MonthGridView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonthGridView.swift; sourceTree = "<group>"; };
 		A42484D447CCD0A551BBCB44 /* LogHabitIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogHabitIntent.swift; sourceTree = "<group>"; };
 		BA6A7AF941E98E215432822C /* HabitColor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitColor.swift; sourceTree = "<group>"; };
+		BBB4BA06BFB9304B0EAEC2C7 /* Haptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Haptics.swift; sourceTree = "<group>"; };
 		BBE4BFD317CE854C8360B5F5 /* HabitCompletion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitCompletion.swift; sourceTree = "<group>"; };
 		C276A67710DF8F9A7EABCC85 /* AppGroup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppGroup.swift; sourceTree = "<group>"; };
 		CCAECECB01C03E7C4363DCA5 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -247,13 +255,16 @@
 			isa = PBXGroup;
 			children = (
 				4B5C33C4D8FEB45DA7F2EC85 /* CelebrationView.swift */,
+				4BBFDE2ECD4E1671162E58BB /* ConfettiView.swift */,
 				6B91A565C42BA903C52DEDBC /* HabitDetailView.swift */,
 				40AC9EE2703C6CFF2FF229C0 /* HabitFormView.swift */,
 				96043753A57B7C9694C17D18 /* HabitRow.swift */,
 				8CE64626F8B7DE7BE3471D75 /* HeatmapView.swift */,
+				7121D081AE239D16387C0593 /* LogRing.swift */,
 				A37E506EF56AD972AA2AA8FE /* MonthGridView.swift */,
 				6D325F23242D65E7A23A1FED /* ParticleBurstView.swift */,
 				9F6A8710AFE6B5D810B5FE68 /* RingView.swift */,
+				75F5515C0E1831E1B109D261 /* StreakFlame.swift */,
 				FB95D90CCD3CCA51EBB3A045 /* TodaySummaryView.swift */,
 				DDAA69EEA6FFD645753B9948 /* TodayView.swift */,
 			);
@@ -264,6 +275,7 @@
 			isa = PBXGroup;
 			children = (
 				A17FA702432C83EAA9679690 /* CelebrationCenter.swift */,
+				BBB4BA06BFB9304B0EAEC2C7 /* Haptics.swift */,
 				981EB83C849DEAD2075F8101 /* ReminderScheduler.swift */,
 				EEADCDCD6E75AFD21257ADBF /* SampleData.swift */,
 			);
@@ -404,6 +416,7 @@
 				CC5C940B944CBFD3C57F7FC9 /* AppGroup.swift in Sources */,
 				552884370C4846CF48A62E63 /* CelebrationCenter.swift in Sources */,
 				C26DB431E80B8A4DDFB3E88D /* CelebrationView.swift in Sources */,
+				55294545B6DFD7EFFC1F0965 /* ConfettiView.swift in Sources */,
 				78B9CA4A2393CF8AB9B1E469 /* EmberApp.swift in Sources */,
 				3A8DC0088A593ADBB7DE3E5D /* EmberModelContainer.swift in Sources */,
 				F078C8E5A0DC0BAD72AECF81 /* EmberShortcuts.swift in Sources */,
@@ -416,8 +429,10 @@
 				8292B566052A665D28034945 /* HabitFormView.swift in Sources */,
 				76BCB1BF0A9D5DD0423E6562 /* HabitRow.swift in Sources */,
 				7E7B0577EBDE5A751B88DF6A /* HabitStore.swift in Sources */,
+				84374E5A4B4178E4204FC7A2 /* Haptics.swift in Sources */,
 				86FBD955B236336B9B5C21EF /* HeatmapView.swift in Sources */,
 				DE27BB0C26A57720918B5AA8 /* LogHabitIntent.swift in Sources */,
+				99B3258B4BD336C0D5CF9AE6 /* LogRing.swift in Sources */,
 				38FCAB52D34D1DD4F4D549B6 /* MonthGridView.swift in Sources */,
 				FF9EC11D2E23B388DFAC9569 /* ParticleBurstView.swift in Sources */,
 				29B36A735413FE3D7642C277 /* ReminderScheduler.swift in Sources */,
@@ -425,6 +440,7 @@
 				E916D5CD61BF465D2A8C5002 /* RootView.swift in Sources */,
 				0E515DB0BF3A19072054542D /* SampleData.swift in Sources */,
 				EDEA4A5815C79779B2B8240A /* SelectHabitIntent.swift in Sources */,
+				2FF4D77B3216AB6BCDCC043A /* StreakFlame.swift in Sources */,
 				D05534E2BDCC92110AA8F028 /* TodaySummaryView.swift in Sources */,
 				C7169A50A12D5B7837F25DD6 /* TodayView.swift in Sources */,
 			);
