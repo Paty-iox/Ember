@@ -12,8 +12,9 @@ struct HabitSnapshot {
     var streak: Int
     var doneToday: Bool
 
-    static let placeholder = HabitSnapshot(entity: nil, name: "Meditate", symbolName: "figure.mind.and.body",
-                                           colorName: "orange", streak: 12, doneToday: false)
+    /// Shown in the widget gallery, which does not pass a habit. Kept generic so it is not mistaken for real data.
+    static let placeholder = HabitSnapshot(entity: nil, name: "Your habit", symbolName: "flame.fill",
+                                           colorName: "orange", streak: 7, doneToday: false)
 }
 
 struct HabitEntry: TimelineEntry {
@@ -28,10 +29,9 @@ struct HabitProvider: AppIntentTimelineProvider {
     }
 
     func snapshot(for configuration: SelectHabitIntent, in context: Context) async -> HabitEntry {
-        if context.isPreview {
-            return placeholder(in: context)
-        }
-        return await entry(for: configuration)
+        // Gallery previews show the habit each entry is for. The sample only appears when there are no habits yet.
+        let entry = await entry(for: configuration)
+        return entry.snapshot == nil ? placeholder(in: context) : entry
     }
 
     func timeline(for configuration: SelectHabitIntent, in context: Context) async -> Timeline<HabitEntry> {
@@ -47,7 +47,10 @@ struct HabitProvider: AppIntentTimelineProvider {
         let perHabit = habits.map { habit in
             let intent = SelectHabitIntent()
             intent.habit = HabitEntity(habit: habit)
-            return AppIntentRecommendation(intent: intent, description: "\(habit.name)")
+            // Pass the name as a plain String. An interpolated literal becomes formatted text,
+            // which WidgetKit rejects with a fatal error and takes every complication with it.
+            let name: String = habit.name
+            return AppIntentRecommendation(intent: intent, description: name)
         }
         if perHabit.isEmpty {
             return [AppIntentRecommendation(intent: SelectHabitIntent(), description: "Habit streak")]
