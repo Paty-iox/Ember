@@ -35,6 +35,7 @@
 		94E38F0373E302D7F38E755C /* HabitDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B91A565C42BA903C52DEDBC /* HabitDetailView.swift */; };
 		99B3258B4BD336C0D5CF9AE6 /* LogRing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7121D081AE239D16387C0593 /* LogRing.swift */; };
 		9C227A4C18FB55A8EDAD4ACC /* Habit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13857AF7E4299E3FC89C5AAD /* Habit.swift */; };
+		A62FD438F556E9034379EC1A /* DayRestore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 937E9354DA52B7C390B3923C /* DayRestore.swift */; };
 		AB8B9BF7459F077720C03BD6 /* SelectHabitIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05E90050E02331B06A6DF4DF /* SelectHabitIntent.swift */; };
 		B674E072C310960D0B9920CE /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3428064C546DD224C06853E0 /* WidgetKit.framework */; };
 		BFBF52C3E9DFB51C516C86C6 /* HabitStreakWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = F916E3D6EB09B7803B97BE05 /* HabitStreakWidget.swift */; };
@@ -105,6 +106,7 @@
 		75A5BFC33670FBE2929DCB7D /* EmberShortcuts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmberShortcuts.swift; sourceTree = "<group>"; };
 		75F5515C0E1831E1B109D261 /* StreakFlame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreakFlame.swift; sourceTree = "<group>"; };
 		8CE64626F8B7DE7BE3471D75 /* HeatmapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeatmapView.swift; sourceTree = "<group>"; };
+		937E9354DA52B7C390B3923C /* DayRestore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayRestore.swift; sourceTree = "<group>"; };
 		96043753A57B7C9694C17D18 /* HabitRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitRow.swift; sourceTree = "<group>"; };
 		981EB83C849DEAD2075F8101 /* ReminderScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderScheduler.swift; sourceTree = "<group>"; };
 		99D36A58A355F7802D2347D6 /* TodayRingWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayRingWidget.swift; sourceTree = "<group>"; };
@@ -278,6 +280,7 @@
 			isa = PBXGroup;
 			children = (
 				A17FA702432C83EAA9679690 /* CelebrationCenter.swift */,
+				937E9354DA52B7C390B3923C /* DayRestore.swift */,
 				BBB4BA06BFB9304B0EAEC2C7 /* Haptics.swift */,
 				981EB83C849DEAD2075F8101 /* ReminderScheduler.swift */,
 				EEADCDCD6E75AFD21257ADBF /* SampleData.swift */,
@@ -421,6 +424,7 @@
 				552884370C4846CF48A62E63 /* CelebrationCenter.swift in Sources */,
 				C26DB431E80B8A4DDFB3E88D /* CelebrationView.swift in Sources */,
 				55294545B6DFD7EFFC1F0965 /* ConfettiView.swift in Sources */,
+				A62FD438F556E9034379EC1A /* DayRestore.swift in Sources */,
 				78B9CA4A2393CF8AB9B1E469 /* EmberApp.swift in Sources */,
 				3A8DC0088A593ADBB7DE3E5D /* EmberModelContainer.swift in Sources */,
 				F078C8E5A0DC0BAD72AECF81 /* EmberShortcuts.swift in Sources */,

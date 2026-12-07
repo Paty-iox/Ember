@@ -65,6 +65,20 @@ xcrun simctl launch booted com.patrickyao.Ember --seed-sample
 `--seed-showcase` loads one habit per flame stage instead, each a day short of its next milestone,
 plus one whose streak is being held by a freeze. It is the quickest way to see every animation.
 
+## Restoring missed days
+
+If the app could not be opened for a few days, such as after the weekly signing ran out, a debug
+build can mark past days done. Back up the watch data first, then launch it once with the days as
+`yyyymmdd`:
+
+```bash
+xcrun devicectl device process launch --device <device id> --terminate-existing com.patrickyao.Ember -- --log-days 20261204,20261205
+```
+
+That logs every habit. Add `--log-habits "Zen,Read"` to pick habits by name. Days that are already
+logged, not real dates, or in the future are skipped, so it is safe to run twice. In the simulator,
+pass the same arguments to `xcrun simctl launch`. Used on a real watch on 7 Dec 2026.
+
 ## Streak rules
 
 - A day is a calendar day in the watch's current time zone. `StreakPolicy.dayStartHour` moves the

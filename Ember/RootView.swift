@@ -24,6 +24,7 @@ struct RootView: View {
                 } else if CommandLine.arguments.contains("--seed-showcase") {
                     SampleData.seedShowcase(context: context)
                 }
+                DayRestore.run(arguments: CommandLine.arguments, context: context)
                 #endif
             }
             .onChange(of: scenePhase) { _, phase in
