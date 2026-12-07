@@ -84,14 +84,15 @@ pass the same arguments to `xcrun simctl launch`. Used on a real watch on 7 Dec 
 - A day is a calendar day in the watch's current time zone. `StreakPolicy.dayStartHour` moves the
   boundary later (3 means a 2am log counts for the day before). The app uses midnight.
 - The current streak must include today, or yesterday while today is still open.
-- Each habit gets one streak freeze per calendar week. The first missed day of the week is frozen
-  automatically: the streak carries on, but the frozen day is not counted. A second miss in the same
-  week ends the streak. The week starts on the day set in the watch's region (Monday in Australia),
-  so a Sunday miss and a Monday miss can both be frozen.
+- Each habit gets two streak freezes per calendar week. The first two missed days of the week are
+  frozen automatically, in a row or apart: the streak carries on, but frozen days are not counted. A
+  third miss in the same week ends the streak. The week starts on the day set in the watch's region
+  (Monday in Australia), and each week brings two new freezes, so misses either side of a week
+  boundary draw on different weeks.
 - Freezes are worked out from the logged days and never stored. Backfilling a frozen day hands the
   freeze back. No freeze is spent while there is no streak to protect.
-- The row shows a snowflake while this week's freeze is unused, and "at risk" when today is not
-  logged and the freeze is gone. Frozen days show a snowflake in the month grid and a cyan outline
+- The row shows one snowflake for each freeze left this week, and "at risk" when today is not
+  logged and both are gone. Frozen days show a snowflake in the month grid and a cyan outline
   in the heatmap.
 - Yesterday can be backfilled from the calendar, behind a confirmation. Older days cannot.
 - Milestones: 3, 7, 14, 21, 30, 50, 75, 100, 150, 200, 250, 300, 365, 500, 730, 1000, then every year.
@@ -114,6 +115,8 @@ pass the same arguments to `xcrun simctl launch`. Used on a real watch on 7 Dec 
 - Streak freeze, checked 27 Nov 2026 with a copy of real watch data: row snowflake, "at risk" label,
   detail status lines, snowflakes in the month grid, outlines in the heatmap, and the freeze coming
   back after a backfill.
+- Two freezes a week, checked 7 Dec 2026 the same way: two snowflakes in the row, the count in the
+  detail line, and two frozen days in a row in the month grid and heatmap.
 - Today complication, checked 29 Nov 2026 with a copy of real watch data on the Modular and Infograph
   faces: one segment per habit in the habit's colour, the count while habits are open, the flame and
   perfect-day count once all are done, on full-colour and tinted faces, in the circular, corner and

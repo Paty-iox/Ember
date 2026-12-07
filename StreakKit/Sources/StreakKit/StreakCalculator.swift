@@ -11,6 +11,7 @@ public struct FreezePolicy: Equatable, Sendable {
 
     public static let none = FreezePolicy(perWeek: 0)
     public static let onePerWeek = FreezePolicy(perWeek: 1)
+    public static let twoPerWeek = FreezePolicy(perWeek: 2)
 }
 
 public struct StreakStats: Equatable, Sendable {

@@ -148,15 +148,24 @@ struct HabitDetailView: View {
         return "Tap to log today"
     }
 
-    /// The day this week's freeze was spent, or a note that it is still available.
+    /// How many freezes this week still has, and the days that used one.
     private func freezeLine(_ stats: StreakStats, today: DayKey) -> String? {
         let weekStart = policy.weekStart(of: today)
-        if let used = stats.frozenDays.filter({ $0 >= weekStart }).max() {
-            let weekday = policy.date(for: used).formatted(.dateTime.weekday(.wide))
-            return "Freeze used on \(weekday)"
+        let used = stats.frozenDays.filter { $0 >= weekStart }.sorted()
+        let left = stats.freezesLeftThisWeek
+
+        guard let lastUsed = used.last else {
+            guard left > 0 else { return nil }
+            return left == 1 ? "Freeze ready this week" : "\(left) freezes ready this week"
         }
-        guard stats.freezesLeftThisWeek > 0 else { return nil }
-        return "Freeze ready this week"
+        if used.count == 1, left == 0 {
+            return "Freeze used on \(policy.date(for: lastUsed).formatted(.dateTime.weekday(.wide)))"
+        }
+        let weekdays = used
+            .map { policy.date(for: $0).formatted(.dateTime.weekday(.abbreviated)) }
+            .formatted(.list(type: .and))
+        if left == 0 { return "Freezes used \(weekdays)" }
+        return left == 1 ? "1 freeze left, used \(weekdays)" : "\(left) freezes left, used \(weekdays)"
     }
 
     private func handleTap(on day: DayKey, today: DayKey) {

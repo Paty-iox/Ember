@@ -85,6 +85,32 @@ final class StreakFreezeTests: XCTestCase {
         XCTAssertEqual(result.current, 8)
     }
 
+    func testTwoPerWeekCoversTwoMissesInARow() {
+        let result = stats(days(19, 20, 21, 24, 25, 26, 27), freeze: .twoPerWeek)   // Thursday 22nd and Friday 23rd missed
+        XCTAssertEqual(result.frozenDays, days(22, 23))
+        XCTAssertEqual(result.current, 7, "frozen days bridge the gap but are not counted")
+        XCTAssertEqual(result.freezesLeftThisWeek, 2, "a new week started on Monday the 26th")
+    }
+
+    func testTwoPerWeekBreaksOnTheThirdMiss() {
+        let result = stats(days(19, 20, 24, 25, 26, 27), freeze: .twoPerWeek)       // 21st, 22nd and 23rd missed
+        XCTAssertEqual(result.frozenDays, days(21, 22))
+        XCTAssertEqual(result.current, 4)
+        XCTAssertEqual(result.longest, 4)
+    }
+
+    func testTwoPerWeekCountsDownThroughTheWeek() {
+        let fresh = stats(days(24, 25, 26), freeze: .twoPerWeek)                    // today open, nothing missed
+        XCTAssertEqual(fresh.freezesLeftThisWeek, 2)
+        XCTAssertTrue(fresh.isProtected)
+
+        let oneUsed = stats(days(23, 24, 25), freeze: .twoPerWeek)                  // Monday 26th missed, today open
+        XCTAssertEqual(oneUsed.frozenDays, days(26))
+        XCTAssertEqual(oneUsed.freezesLeftThisWeek, 1)
+        XCTAssertTrue(oneUsed.isProtected, "the second freeze still covers today")
+        XCTAssertFalse(oneUsed.isAtRisk)
+    }
+
     func testFreezeBudgetCanBeLarger() {
         let result = stats(days(19, 20, 22, 24, 25, 26, 27), freeze: FreezePolicy(perWeek: 2))
         XCTAssertEqual(result.frozenDays, days(21, 23))
