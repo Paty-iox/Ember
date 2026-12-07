@@ -25,6 +25,7 @@
 		552884370C4846CF48A62E63 /* CelebrationCenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A17FA702432C83EAA9679690 /* CelebrationCenter.swift */; };
 		55294545B6DFD7EFFC1F0965 /* ConfettiView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BBFDE2ECD4E1671162E58BB /* ConfettiView.swift */; };
 		76BCB1BF0A9D5DD0423E6562 /* HabitRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96043753A57B7C9694C17D18 /* HabitRow.swift */; };
+		77EDFC572F2052ABDD8619BE /* TodayRingWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99D36A58A355F7802D2347D6 /* TodayRingWidget.swift */; };
 		78B9CA4A2393CF8AB9B1E469 /* EmberApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC635EBE2AC3C4079688D51C /* EmberApp.swift */; };
 		7D78F2E708DC62068AC25272 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CCAECECB01C03E7C4363DCA5 /* Assets.xcassets */; };
 		7E7B0577EBDE5A751B88DF6A /* HabitStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 410CAFF62E08EF68BE8F43FD /* HabitStore.swift */; };
@@ -106,6 +107,7 @@
 		8CE64626F8B7DE7BE3471D75 /* HeatmapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeatmapView.swift; sourceTree = "<group>"; };
 		96043753A57B7C9694C17D18 /* HabitRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitRow.swift; sourceTree = "<group>"; };
 		981EB83C849DEAD2075F8101 /* ReminderScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderScheduler.swift; sourceTree = "<group>"; };
+		99D36A58A355F7802D2347D6 /* TodayRingWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayRingWidget.swift; sourceTree = "<group>"; };
 		9B5E3461D20AC34B06E3EDF9 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		9F6A8710AFE6B5D810B5FE68 /* RingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RingView.swift; sourceTree = "<group>"; };
 		A17FA702432C83EAA9679690 /* CelebrationCenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CelebrationCenter.swift; sourceTree = "<group>"; };
@@ -208,6 +210,7 @@
 				2D7D4914A44FCDB2CEB6EA31 /* EmberWidgetBundle.swift */,
 				F916E3D6EB09B7803B97BE05 /* HabitStreakWidget.swift */,
 				2F5C1098217AF7FAB28101AE /* Info.plist */,
+				99D36A58A355F7802D2347D6 /* TodayRingWidget.swift */,
 			);
 			path = EmberWidget;
 			sourceTree = "<group>";
@@ -406,6 +409,7 @@
 				BFBF52C3E9DFB51C516C86C6 /* HabitStreakWidget.swift in Sources */,
 				F085F8E6F5363830795D10F0 /* LogHabitIntent.swift in Sources */,
 				AB8B9BF7459F077720C03BD6 /* SelectHabitIntent.swift in Sources */,
+				77EDFC572F2052ABDD8619BE /* TodayRingWidget.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
