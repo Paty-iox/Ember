@@ -44,9 +44,16 @@ struct HabitRow: View {
                             Text("at risk")
                                 .foregroundStyle(.secondary)
                         } else if stats.current > 0, stats.freezesLeftThisWeek > 0 {
-                            Image(systemName: "snowflake")
-                                .foregroundStyle(.cyan)
-                                .accessibilityLabel("Freeze available")
+                            HStack(spacing: 1) {
+                                ForEach(0..<stats.freezesLeftThisWeek, id: \.self) { _ in
+                                    Image(systemName: "snowflake")
+                                }
+                            }
+                            .foregroundStyle(.cyan)
+                            .accessibilityElement(children: .ignore)
+                            .accessibilityLabel(stats.freezesLeftThisWeek == 1
+                                                ? "1 freeze available"
+                                                : "\(stats.freezesLeftThisWeek) freezes available")
                         }
                     }
                     .font(.caption2)
