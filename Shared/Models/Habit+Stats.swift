@@ -29,4 +29,18 @@ extension Habit {
     var hasReminder: Bool {
         reminderHour != nil && reminderMinute != nil
     }
+
+    /// What the combined streak needs to know. The habit is expected from the day it was created.
+    func history(policy: StreakPolicy = .standard) -> HabitHistory {
+        HabitHistory(completed: completedDays, startDay: policy.key(for: createdAt))
+    }
+}
+
+extension Collection where Element == Habit {
+    /// Today's progress across these habits and the run of perfect days.
+    /// A miss covered by a habit's freeze still counts, the same as it does for that habit's own streak.
+    func dayStats(now: Date = .now, policy: StreakPolicy = .standard) -> DayStats {
+        PerfectDayCalculator.stats(habits: map { $0.history(policy: policy) },
+                                   now: now, policy: policy, freeze: Habit.freezePolicy)
+    }
 }

@@ -11,7 +11,7 @@ on the wrist.
 | `StreakKit/` | Pure Swift package: day keys, streak rules, milestones, month and heatmap grids. Unit tested, no UI. |
 | `Shared/` | SwiftData models, the store, colours and App Intents. Compiled into both the app and the widget. |
 | `Ember/` | The watch app: Today list, habit detail with calendar, add/edit form, ring and celebration animations, reminders. |
-| `EmberWidget/` | WidgetKit complication (circular, corner, rectangular, inline). Rectangular has a button that logs today. |
+| `EmberWidget/` | WidgetKit complications (circular, corner, rectangular, inline). Today shows every habit in one ring. Habit Streak shows one habit, and its rectangular size has a button that logs today. |
 | `project.yml` | XcodeGen spec. The `.xcodeproj` is generated from it. |
 
 ## First-time setup
@@ -83,6 +83,11 @@ plus one whose streak is being held by a freeze. It is the quickest way to see e
 - Milestones: 3, 7, 14, 21, 30, 50, 75, 100, 150, 200, 250, 300, 365, 500, 730, 1000, then every year.
 - The streak flame grows in stages that start on milestone days: 1, 3, 7, 30 and 100. It flickers from
   one week, is grey at zero and icy blue while a freeze is holding the streak.
+- Perfect days are the combined streak behind the Today complication. A day is perfect when every
+  habit that existed that day was done, or had its miss covered by its own freeze. A day on which
+  every habit was frozen keeps the run going but is not counted. A habit counts from the day it was
+  created, so a new habit left undone on its first day ends the run. `PerfectDayCalculator` takes the
+  freeze policy as a parameter: pass `.none` for the strict version, where only done counts.
 
 ## Verified in the simulator (Apple Watch Series 10, watchOS 11.2)
 
@@ -95,6 +100,11 @@ plus one whose streak is being held by a freeze. It is the quickest way to see e
 - Streak freeze, checked 27 Nov 2026 with a copy of real watch data: row snowflake, "at risk" label,
   detail status lines, snowflakes in the month grid, outlines in the heatmap, and the freeze coming
   back after a backfill.
+- Today complication, checked 29 Nov 2026 with a copy of real watch data on the Modular and Infograph
+  faces: one segment per habit in the habit's colour, the count while habits are open, the flame and
+  perfect-day count once all are done, on full-colour and tinted faces, in the circular, corner and
+  rectangular sizes. It updates within seconds of logging in the app and stays on the face through a
+  reinstall. On a real watch since 7 Dec 2026, where it looked right.
 - The widget's log button runs in place on a real watch (checked 18 Nov 2026 on an Apple Watch SE,
   watchOS 11.6.2). In the simulator the same tap opens the app instead, so test it on a device.
 
